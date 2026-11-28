@@ -1,778 +1,199 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TubeYou – Commands</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TubeYou-TV · Commands</title>
+<meta name="description" content="Alle Chat-Commands von TubeYou-TV auf twitch.tv/tube_y0u">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #111; --card: #181818; --line: #2c2c2c; --cream: #f3e6c8; --muted: #a9a294;
+    --y: #ffff00; --c: #00ffff; --g: #00ff00; --m: #ff00ff; --r: #e8323c; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: #fff; font-family: 'JetBrains Mono', monospace; min-height: 100vh; }
+  a { color: inherit; }
+  .bars { display: flex; height: 8px; } .bars i { flex: 1; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  header { border-bottom: 4px solid var(--r); background: #0b0b0b; }
+  .top { max-width: 1100px; margin: 0 auto; padding: 18px 20px 0; display: flex; justify-content: space-between;
+    font-weight: 800; font-size: 13px; letter-spacing: .12em; color: var(--muted); }
+  .top b { color: var(--y); }
+  .head { max-width: 1100px; margin: 0 auto; padding: 26px 20px 30px; }
+  .head h1 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(52px, 9vw, 104px); line-height: .95; color: var(--cream); letter-spacing: .01em; }
+  .head h1 span { color: var(--r); }
+  .head p { margin-top: 12px; color: var(--muted); font-size: 15px; }
+  .head p a { color: var(--cream); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--r); }
+  .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .socials a { text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 14px; background: #000; border: 2px solid var(--line); color: var(--cream); }
+  .socials a:hover { border-color: var(--cream); }
 
-        body {
-            background-color: #0e0e10;
-            color: #efeff1;
-            font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-        }
+  nav { position: sticky; top: 0; z-index: 5; background: #000; border-bottom: 2px solid var(--line); }
+  nav div { max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; gap: 4px; overflow-x: auto; }
+  nav a { flex: none; text-decoration: none; font-weight: 800; font-size: 13px; letter-spacing: .08em; padding: 12px 12px; color: var(--muted); }
+  nav a:hover { color: #000; background: var(--cream); }
 
-        /* HEADER */
-        header {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            border-bottom: 2px solid #9b59b6;
-            padding: 40px 20px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 20px 60px; }
+  section { margin-bottom: 52px; scroll-margin-top: 60px; }
+  .sec { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .sec .no { font-weight: 800; font-size: 14px; color: #000; padding: 4px 10px; }
+  .sec h2 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 34px; color: var(--cream); letter-spacing: .02em; }
+  .sec p { color: var(--muted); font-size: 13px; margin-left: auto; text-align: right; }
 
-        header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(155, 89, 182, 0.1) 0%, transparent 60%);
-            animation: pulse 4s ease-in-out infinite;
-        }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .cmd { background: var(--card); border: 2px solid var(--line); padding: 16px 18px; }
+  .cmd:hover { border-color: #555; }
+  .cmd h3 { font-weight: 800; font-size: 19px; color: var(--cream); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cmd h3 .em { font-size: 18px; }
+  .alias { font-weight: 700; font-size: 12px; color: var(--muted); border: 1px solid var(--line); padding: 1px 7px; }
+  .cmd p { color: #cfc8b8; font-size: 13.5px; line-height: 1.55; margin: 8px 0 10px; }
+  .ex { font-size: 13px; color: var(--c); background: #0b0b0b; border-left: 3px solid var(--c); padding: 7px 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .t { font-weight: 700; font-size: 11.5px; padding: 2px 8px; border: 1px solid var(--line); color: var(--muted); }
+  .t.cost { color: var(--y); border-color: #5a5a10; }
+  .t.mod { color: var(--r); border-color: #5a1a1e; }
+  .t.new { color: #000; background: var(--g); border-color: var(--g); }
+  .rar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .rar span { font-size: 11px; font-weight: 700; padding: 2px 6px; background: #0b0b0b; }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 1; }
-        }
+  .partner { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .p { background: #000; border: 2px solid var(--line); padding: 18px; }
+  .p h3 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 30px; color: var(--cream); }
+  .p p { color: #cfc8b8; font-size: 13.5px; line-height: 1.55; margin: 6px 0 12px; }
+  .code { display: flex; gap: 10px; align-items: baseline; margin-top: 6px; font-size: 14px; }
+  .code b { color: var(--g); font-size: 17px; letter-spacing: .04em; }
+  .p a.btn { display: inline-block; margin-top: 12px; text-decoration: none; font-weight: 800; font-size: 13px; background: var(--cream); color: #000; padding: 8px 14px; }
 
-        .header-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .live-badge {
-            display: inline-block;
-            background: #e74c3c;
-            color: white;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 20px;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-            animation: blink 2s ease-in-out infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-
-        header h1 {
-            font-size: 3em;
-            font-weight: 800;
-            background: linear-gradient(135deg, #9b59b6, #e74c3c, #9b59b6);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient 3s linear infinite;
-            margin-bottom: 10px;
-        }
-
-        @keyframes gradient {
-            0% { background-position: 0% center; }
-            100% { background-position: 200% center; }
-        }
-
-        header p {
-            color: #adadb8;
-            font-size: 1em;
-            font-weight: 300;
-        }
-
-        header p a {
-            color: #9b59b6;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        header p a:hover {
-            color: #e74c3c;
-        }
-
-        /* SOCIALS */
-        .socials-bar {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-
-        .social-link {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(155, 89, 182, 0.3);
-            color: #efeff1;
-            text-decoration: none;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .social-link:hover {
-            background: #9b59b6;
-            border-color: #9b59b6;
-            transform: translateY(-2px);
-        }
-
-        /* MAIN */
-        main {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 50px 20px;
-        }
-
-        .section-title {
-            font-size: 1.1em;
-            font-weight: 700;
-            color: #9b59b6;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-title::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(to right, rgba(155,89,182,0.5), transparent);
-        }
-
-        .commands-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 16px;
-            margin-bottom: 50px;
-        }
-
-        .command-card {
-            background: #18181b;
-            border: 1px solid #2a2a2e;
-            border-radius: 12px;
-            padding: 20px;
-            transition: all 0.2s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .command-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(to right, #9b59b6, #e74c3c);
-            opacity: 0;
-            transition: opacity 0.2s;
-        }
-
-        .command-card:hover {
-            border-color: #9b59b6;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.15);
-        }
-
-        .command-card:hover::before {
-            opacity: 1;
-        }
-
-        .command-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-
-        .command-emoji {
-            font-size: 1.5em;
-            width: 40px;
-            height: 40px;
-            background: rgba(155, 89, 182, 0.1);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .command-name {
-            font-size: 1.1em;
-            font-weight: 700;
-            color: #9b59b6;
-            font-family: 'Courier New', monospace;
-        }
-
-        .command-alias {
-            font-size: 0.75em;
-            color: #adadb8;
-            background: rgba(255,255,255,0.05);
-            padding: 2px 8px;
-            border-radius: 10px;
-            margin-left: 5px;
-        }
-
-        .command-desc {
-            color: #adadb8;
-            font-size: 0.9em;
-            line-height: 1.5;
-            margin-bottom: 10px;
-        }
-
-        .command-example {
-            background: rgba(155, 89, 182, 0.08);
-            border-left: 3px solid #9b59b6;
-            padding: 8px 12px;
-            border-radius: 0 6px 6px 0;
-            font-family: 'Courier New', monospace;
-            font-size: 0.82em;
-            color: #c0a0d8;
-        }
-
-        .command-cooldown {
-            display: inline-block;
-            margin-top: 10px;
-            font-size: 0.75em;
-            color: #adadb8;
-            background: rgba(255,255,255,0.05);
-            padding: 2px 8px;
-            border-radius: 10px;
-        }
-
-        /* MOD BADGE */
-        .mod-badge {
-            display: inline-block;
-            background: rgba(231, 76, 60, 0.15);
-            color: #e74c3c;
-            border: 1px solid rgba(231, 76, 60, 0.3);
-            font-size: 0.7em;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-weight: 600;
-            margin-left: 8px;
-        }
-
-        /* COIN BADGE */
-        .coin-badge {
-            display: inline-block;
-            background: rgba(241, 196, 15, 0.15);
-            color: #f1c40f;
-            border: 1px solid rgba(241, 196, 15, 0.3);
-            font-size: 0.7em;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-weight: 600;
-            margin-left: 8px;
-        }
-
-        /* COST BADGE */
-        .cost-badge {
-            display: inline-block;
-            background: rgba(231, 76, 60, 0.12);
-            color: #e74c3c;
-            border: 1px solid rgba(231, 76, 60, 0.25);
-            font-size: 0.75em;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-weight: 600;
-            margin-top: 8px;
-        }
-
-        /* RARITY COLORS for skin system */
-        .rarity-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-top: 8px;
-        }
-        .rarity-tag {
-            font-size: 0.72em;
-            padding: 2px 7px;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-
-        /* FOOTER */
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #adadb8;
-            font-size: 0.85em;
-            border-top: 1px solid #2a2a2e;
-        }
-
-        footer a {
-            color: #9b59b6;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: #e74c3c;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 600px) {
-            header h1 { font-size: 2em; }
-            .commands-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+  footer { border-top: 4px solid var(--r); background: #0b0b0b; text-align: center; padding: 26px 20px; color: var(--muted); font-size: 13px; }
+  footer b { color: var(--cream); }
+  @media (max-width: 600px) { .sec p { display: none; } .grid, .partner { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
+<div class="bars"><i style="background:#fff"></i><i style="background:#ff0"></i><i style="background:#0ff"></i><i style="background:#0f0"></i><i style="background:#f0f"></i><i style="background:#f00"></i><i style="background:#00f"></i></div>
 <header>
-    <div class="header-content">
-        <div class="live-badge">● LIVE MO · MI · SA AB 18 UHR</div>
-        <h1>TubeYou Commands</h1>
-        <p>Alle Chat-Commands auf einen Blick · <a href="https://twitch.tv/tube_y0u" target="_blank">twitch.tv/tube_y0u</a></p>
-        <div class="socials-bar">
-            <a href="https://twitch.tv/tube_y0u" target="_blank" class="social-link">📺 Twitch</a>
-            <a href="https://www.youtube.com/@Tube-Youu" target="_blank" class="social-link">▶️ YouTube</a>
-            <a href="https://www.instagram.com/tubey0u/" target="_blank" class="social-link">📸 Instagram</a>
-            <a href="https://x.com/tube_y0u" target="_blank" class="social-link">🐦 X</a>
-            <a href="https://discord.gg/VBwQAwpGEJ" target="_blank" class="social-link">💬 Discord</a>
-            <a href="https://www.patreon.com/TubeYou" target="_blank" class="social-link">❤️ Patreon</a>
-        </div>
+  <div class="top"><span>P100 · TUBEYOU-TEXT</span><span>LIVE <b>MO · MI · SA</b> AB 18 UHR</span></div>
+  <div class="head">
+    <h1>Chat-Commands<span>.</span></h1>
+    <p>Alles, was du im Chat von <a href="https://twitch.tv/tube_y0u" target="_blank" rel="noopener">twitch.tv/tube_y0u</a> eintippen kannst.</p>
+    <div class="socials">
+      <a href="https://twitch.tv/tube_y0u" target="_blank" rel="noopener">📺 Twitch</a>
+      <a href="https://www.youtube.com/@Tube-Youu" target="_blank" rel="noopener">▶️ YouTube</a>
+      <a href="https://www.instagram.com/tubey0u/" target="_blank" rel="noopener">📸 Instagram</a>
+      <a href="https://x.com/tube_y0u" target="_blank" rel="noopener">✖ X</a>
+      <a href="https://discord.gg/VBwQAwpGEJ" target="_blank" rel="noopener">💬 Discord</a>
+      <a href="https://www.patreon.com/TubeYou" target="_blank" rel="noopener">❤️ Patreon</a>
     </div>
+  </div>
 </header>
+
+<nav><div>
+  <a href="#partner">P110 PARTNER</a><a href="#chat">P120 CHAT</a><a href="#fun">P130 FUN</a><a href="#coins">P140 TUBECOINS</a><a href="#stream">P150 STREAM</a><a href="#mod">P160 MODS</a>
+</div></nav>
 
 <main>
 
-    <div class="section-title">💬 Chat Commands</div>
-    <div class="commands-grid">
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🌐</div>
-                <div>
-                    <div class="command-name">!socials</div>
-                </div>
-            </div>
-            <div class="command-desc">Zeigt alle Social-Media Links von TubeYou auf einen Blick.</div>
-            <div class="command-example">!socials</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">💬</div>
-                <div>
-                    <div class="command-name">!discord</div>
-                </div>
-            </div>
-            <div class="command-desc">Postet den Link zum Discord Server der TubeYou Cantina.</div>
-            <div class="command-example">!discord</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🎮</div>
-                <div>
-                    <div class="command-name">!skinbaron</div>
-                </div>
-            </div>
-            <div class="command-desc">Günstige CS2 Skins kaufen & verkaufen – TubeYou's Partner!</div>
-            <div class="command-example">!skinbaron</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">❤️</div>
-                <div>
-                    <div class="command-name">!patreon</div>
-                </div>
-            </div>
-            <div class="command-desc">Möchtest du den Stream supporten? Hier ist der Patreon-Link!</div>
-            <div class="command-example">!patreon</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🖥️</div>
-                <div>
-                    <div class="command-name">!setup <span class="command-alias">!pc</span></div>
-                </div>
-            </div>
-            <div class="command-desc">Zeigt TubeYou's komplettes Hardware-Setup – CPU, GPU, Peripherie und mehr.</div>
-            <div class="command-example">!setup · !pc</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">⏱️</div>
-                <div>
-                    <div class="command-name">!uptime</div>
-                </div>
-            </div>
-            <div class="command-desc">Zeigt wie lange der aktuelle Stream schon läuft.</div>
-            <div class="command-example">!uptime</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">📅</div>
-                <div>
-                    <div class="command-name">!followage</div>
-                </div>
-            </div>
-            <div class="command-desc">Zeigt wie lange du oder ein anderer User dem Kanal schon folgst.</div>
-            <div class="command-example">!followage · !followage @username</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🎱</div>
-                <div>
-                    <div class="command-name">!8ball</div>
-                </div>
-            </div>
-            <div class="command-desc">Stell dem magischen 8-Ball eine Frage und erhalte eine zufällige Antwort!</div>
-            <div class="command-example">!8ball Werde ich heute gewinnen?</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🎯</div>
-                <div>
-                    <div class="command-name">!matchroom</div>
-                </div>
-            </div>
-            <div class="command-desc">Postet den aktuellen DACHCS Matchroom-Link auf FaceIt. Wird vor jedem Match aktualisiert.</div>
-            <div class="command-example">!matchroom</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">📋</div>
-                <div>
-                    <div class="command-name">!commands</div>
-                </div>
-            </div>
-            <div class="command-desc">Postet den Link zu dieser Seite mit allen Commands.</div>
-            <div class="command-example">!commands</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
+<section id="partner">
+  <div class="sec"><span class="no" style="background:var(--y)">P110</span><h2>Partner</h2><p>Die sorgen dafür, dass hier das Licht anbleibt.</p></div>
+  <div class="partner">
+    <div class="p">
+      <h3>ZapX</h3>
+      <p>Gameserver ohne Lag für CS2, GMod, Minecraft und Co. Unser TTT-Server läuft genau da.</p>
+      <div class="code"><b>TUBEYOU50</b><span>50 % auf die erste Zahlung</span></div>
+      <div class="code"><b>TUBE20</b><span>20 % auf jede Zahlung</span></div>
+      <a class="btn" href="https://zap-hosting.com/code-63" target="_blank" rel="noopener">Zu ZapX →</a>
     </div>
-
-    <div class="section-title">🎭 Fun & Spaß</div>
-    <div class="commands-grid">
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">👻</div>
-                <div>
-                    <div class="command-name">!lurk</div>
-                </div>
-            </div>
-            <div class="command-desc">Aktiviert den Lurk-Modus – du bist still dabei ohne zu schreiben. Der Bot begrüßt dich automatisch wenn du zurückkommst!</div>
-            <div class="command-example">!lurk</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">✂️</div>
-                <div>
-                    <div class="command-name">!clip</div>
-                </div>
-            </div>
-            <div class="command-desc">Erstellt sofort einen Twitch Clip vom aktuellen Stream-Moment.</div>
-            <div class="command-example">!clip</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🎲</div>
-                <div>
-                    <div class="command-name">!würfel</div>
-                </div>
-            </div>
-            <div class="command-desc">Würfelt einen W6 (Standard) oder einen beliebigen Würfel. Bei Höchstzahl gibt's einen besonderen Kommentar!</div>
-            <div class="command-example">!würfel · !würfel 20</div>
-            <div class="command-cooldown">⏱ 5s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🔫</div>
-                <div>
-                    <div class="command-name">!roulette</div>
-                </div>
-            </div>
-            <div class="command-desc">Russisch Roulette! 1 von 6 Kammern ist geladen – wer erwischt wird, fliegt für 60 Sekunden raus. Glück gehabt?</div>
-            <div class="command-example">!roulette</div>
-            <div class="command-cooldown">⏱ 10s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🤗</div>
-                <div>
-                    <div class="command-name">!hug</div>
-                </div>
-            </div>
-            <div class="command-desc">Schick jemandem eine Umarmung! Ohne Ziel umarmt man den ganzen Chat.</div>
-            <div class="command-example">!hug · !hug @username</div>
-            <div class="command-cooldown">⏱ 5s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">💕</div>
-                <div>
-                    <div class="command-name">!love</div>
-                </div>
-            </div>
-            <div class="command-desc">Misst den Liebesprozentsatz zwischen dir und einem anderen User (oder dem Stream). Zufällig von 1–100%!</div>
-            <div class="command-example">!love · !love @username</div>
-            <div class="command-cooldown">⏱ 5s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">👋</div>
-                <div>
-                    <div class="command-name">!slap</div>
-                </div>
-            </div>
-            <div class="command-desc">Schlag jemanden mit einer zufälligen Waffe – Baguette, Gummiente, Käseblock und mehr!</div>
-            <div class="command-example">!slap @username</div>
-            <div class="command-cooldown">⏱ 5s Cooldown</div>
-        </div>
-
+    <div class="p">
+      <h3>GG-U</h3>
+      <p>Die CS2-Plattform für die DACH-Szene: News, Stats, Clips und Ergebnisse an einem Ort.</p>
+      <a class="btn" href="https://gg-u.com" target="_blank" rel="noopener">Zu GG-U →</a>
     </div>
-
-    <div class="section-title">🪙 TubeCoins System</div>
-    <div class="commands-grid">
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🪙</div>
-                <div>
-                    <div class="command-name">!coins</div>
-                </div>
-            </div>
-            <div class="command-desc">Zeigt deinen aktuellen TubeCoin-Kontostand. Coins verdienst du automatisch durchs Zuschauen!</div>
-            <div class="command-example">!coins</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">📅</div>
-                <div>
-                    <div class="command-name">!daily</div>
-                </div>
-            </div>
-            <div class="command-desc">Hole dir einmal täglich 50 TubeCoins als Bonus ab. Alle 24 Stunden verfügbar!</div>
-            <div class="command-example">!daily</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">📦</div>
-                <div>
-                    <div class="command-name">!case</div>
-                </div>
-            </div>
-            <div class="command-desc">Öffnet eine virtuelle CS2-Kiste und erhalte einen zufälligen Skin. Von Consumer Grade bis ★ Knife – was kriegt ihr?</div>
-            <div class="command-example">!case</div>
-            <div class="cost-badge">💸 Kostet 2 TubeCoins</div>
-            <div class="rarity-list">
-                <span class="rarity-tag" style="background:rgba(200,200,200,0.1);color:#aaa;">⬜ Consumer</span>
-                <span class="rarity-tag" style="background:rgba(100,180,255,0.1);color:#6fbfff;">🩵 Industrial</span>
-                <span class="rarity-tag" style="background:rgba(50,100,255,0.12);color:#5577ff;">🔵 Mil-Spec</span>
-                <span class="rarity-tag" style="background:rgba(160,50,255,0.12);color:#c060ff;">🟣 Restricted</span>
-                <span class="rarity-tag" style="background:rgba(255,80,150,0.12);color:#ff60aa;">🩷 Classified</span>
-                <span class="rarity-tag" style="background:rgba(255,60,60,0.12);color:#ff5555;">🔴 Covert</span>
-                <span class="rarity-tag" style="background:rgba(255,200,0,0.12);color:#f1c40f;">🟡 ★ Knife</span>
-            </div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🎒</div>
-                <div>
-                    <div class="command-name">!inv</div>
-                </div>
-            </div>
-            <div class="command-desc">Zeigt deine letzten 5 Skins im virtuellen Inventar.</div>
-            <div class="command-example">!inv</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">💎</div>
-                <div>
-                    <div class="command-name">!invvalue</div>
-                </div>
-            </div>
-            <div class="command-desc">Zeigt den Gesamtwert deines Inventars, deinen besten Skin und dein komplettes Vermögen (Coins + Skins).</div>
-            <div class="command-example">!invvalue</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🎁</div>
-                <div>
-                    <div class="command-name">!give</div>
-                </div>
-            </div>
-            <div class="command-desc">Verschenke TubeCoins an einen anderen User. Mindestbetrag: 1 Coin.</div>
-            <div class="command-example">!give @username 100</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🏆</div>
-                <div>
-                    <div class="command-name">!top</div>
-                </div>
-            </div>
-            <div class="command-desc">Zeigt die Top 5 reichsten Zuschauer nach TubeCoins. Schaffst du Platz 1?</div>
-            <div class="command-example">!top</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🎰</div>
-                <div>
-                    <div class="command-name">!slots</div>
-                </div>
-            </div>
-            <div class="command-desc">Drehe die einarmige Bandit! 3 gleiche Symbole = Gewinn. 🟡🟡🟡 = 20x Jackpot! Maximal 500 Coins setzen.</div>
-            <div class="command-example">!slots 50</div>
-            <div class="command-cooldown">⏱ 10s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🎲</div>
-                <div>
-                    <div class="command-name">!roll</div>
-                </div>
-            </div>
-            <div class="command-desc">Würfelwette mit 6 Ausgängen – von "alles verloren" bis "+150% Gewinn". Maximal 500 Coins setzen.</div>
-            <div class="command-example">!roll 100</div>
-            <div class="command-cooldown">⏱ 10s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">⚔️</div>
-                <div>
-                    <div class="command-name">!duel</div>
-                </div>
-            </div>
-            <div class="command-desc">Fordere einen anderen User zu einem 50/50 Coin-Flip heraus! Der Gewinner bekommt alles.</div>
-            <div class="command-example">!duel @username 200</div>
-            <div class="command-cooldown">⏱ 30s Cooldown</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">⬆️</div>
-                <div>
-                    <div class="command-name">!upgrade</div>
-                </div>
-            </div>
-            <div class="command-desc">Versuche deinen neuesten Skin auf die nächste Rarität aufzuwerten. Bei Misserfolg wird der Skin zerstört – hohes Risiko!</div>
-            <div class="command-example">!upgrade</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🏪</div>
-                <div>
-                    <div class="command-name">!sell</div>
-                </div>
-            </div>
-            <div class="command-desc">Verkaufe oder tausche deinen ältesten Skin beim zufälligen NPC-Händler – der taucht nur manchmal auf! Schau nach ob er im Chat angekündigt wurde.</div>
-            <div class="command-example">!sell</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🔫</div>
-                <div>
-                    <div class="command-name">!drop</div>
-                </div>
-            </div>
-            <div class="command-desc">Lässt TubeYou eine Waffe in CS2 droppen! Nur während CS2-Streams.</div>
-            <div class="command-example">!drop</div>
-            <div class="cost-badge">💸 Kostet 75 TubeCoins</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🎨</div>
-                <div>
-                    <div class="command-name">!chaos</div>
-                </div>
-            </div>
-            <div class="command-desc">Setzt die Stream-Beleuchtung für 15 Sekunden auf eine zufällige Farbe – danach automatisch zurück!</div>
-            <div class="command-example">!chaos</div>
-            <div class="cost-badge">💸 Kostet 150 TubeCoins</div>
-        </div>
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">💡</div>
-                <div>
-                    <div class="command-name">!lights</div>
-                </div>
-            </div>
-            <div class="command-desc">Setzt die Stream-Beleuchtung für 15 Sekunden auf eine bestimmte Farbe. Verfügbare Farben: rot, grün, blau, orange, lila, pink, cyan, gelb, weiß.</div>
-            <div class="command-example">!lights lila · !lights rot · !lights cyan</div>
-            <div class="cost-badge">💸 Kostet 100 TubeCoins</div>
-        </div>
-
+    <div class="p">
+      <h3>SkinBaron</h3>
+      <p>CS2-Skins günstig kaufen und verkaufen.</p>
+      <a class="btn" href="https://skinbaron.de" target="_blank" rel="noopener">Zu SkinBaron →</a>
     </div>
-
-    <div class="section-title">🛡️ Mod Commands</div>
-    <div class="commands-grid">
-
-        <div class="command-card">
-            <div class="command-header">
-                <div class="command-emoji">🔗</div>
-                <div>
-                    <div class="command-name">!setmatchroom <span class="mod-badge">MOD</span></div>
-                </div>
-            </div>
-            <div class="command-desc">Aktualisiert den DACHCS Matchroom-Link. Nur für Moderatoren.</div>
-            <div class="command-example">!setmatchroom [FaceIt-Link]</div>
-        </div>
-
+    <div class="p">
+      <h3>DieDonuts</h3>
+      <p>Mein CS2-Team in der DACH CS Liga.</p>
+      <a class="btn" href="https://donuts-esports.de" target="_blank" rel="noopener">Zu den Donuts →</a>
     </div>
+  </div>
+</section>
+
+<section id="chat">
+  <div class="sec"><span class="no" style="background:var(--c)">P120</span><h2>Chat &amp; Infos</h2><p>Links und Infos, meist mit 30 s Cooldown.</p></div>
+  <div class="grid">
+    <div class="cmd"><h3><span class="em">🖥️</span>!zap <span class="t new">NEU</span></h3><p>Eigener Gameserver? Der Bot schickt dir den ZapX-Link und beide Rabattcodes.</p><div class="ex">!zap</div><div class="tags"><span class="t">⏱ 30 s</span></div></div>
+    <div class="cmd"><h3><span class="em">📰</span>!ggu <span class="t new">NEU</span></h3><p>Shoutout für Team GG-U mit Link zur Plattform und zu X.</p><div class="ex">!ggu</div><div class="tags"><span class="t">⏱ 30 s</span></div></div>
+    <div class="cmd"><h3><span class="em">🎩</span>!skinbaron</h3><p>Günstige CS2-Skins kaufen und verkaufen, unser Partner.</p><div class="ex">!skinbaron</div><div class="tags"><span class="t">⏱ 30 s</span></div></div>
+    <div class="cmd"><h3><span class="em">🌐</span>!socials</h3><p>Alle Social-Media-Links von TubeYou auf einen Blick.</p><div class="ex">!socials</div><div class="tags"><span class="t">⏱ 30 s</span></div></div>
+    <div class="cmd"><h3><span class="em">💬</span>!discord <span class="alias">!dc</span></h3><p>Link zum Discord, der TubeYou Cantina.</p><div class="ex">!discord · !dc</div><div class="tags"><span class="t">⏱ 30 s</span></div></div>
+    <div class="cmd"><h3><span class="em">❤️</span>!patreon</h3><p>Du willst den Stream unterstützen? Hier geht's zum Patreon.</p><div class="ex">!patreon</div><div class="tags"><span class="t">⏱ 30 s</span></div></div>
+    <div class="cmd"><h3><span class="em">🔧</span>!setup <span class="alias">!pc</span></h3><p>Das komplette Hardware-Setup: CPU, GPU, Peripherie und mehr.</p><div class="ex">!setup · !pc</div><div class="tags"><span class="t">⏱ 30 s</span></div></div>
+    <div class="cmd"><h3><span class="em">⏱️</span>!uptime</h3><p>Wie lange läuft der Stream schon?</p><div class="ex">!uptime</div><div class="tags"><span class="t">⏱ 30 s</span></div></div>
+    <div class="cmd"><h3><span class="em">📅</span>!followage</h3><p>Wie lange folgst du (oder jemand anderes) dem Kanal schon?</p><div class="ex">!followage · !followage @name</div></div>
+    <div class="cmd"><h3><span class="em">🎯</span>!matchroom</h3><p>Der aktuelle FACEIT-Matchroom-Link, wird vor jedem Match aktualisiert.</p><div class="ex">!matchroom</div></div>
+    <div class="cmd"><h3><span class="em">📋</span>!commands</h3><p>Link zu genau dieser Seite.</p><div class="ex">!commands</div></div>
+  </div>
+</section>
+
+<section id="fun">
+  <div class="sec"><span class="no" style="background:var(--m)">P130</span><h2>Fun &amp; Spaß</h2><p>Kostet nichts, macht trotzdem Ärger.</p></div>
+  <div class="grid">
+    <div class="cmd"><h3><span class="em">👻</span>!lurk</h3><p>Lurk-Modus an: Du bist still dabei, der Bot begrüßt dich, wenn du wieder schreibst.</p><div class="ex">!lurk</div></div>
+    <div class="cmd"><h3><span class="em">✂️</span>!clip</h3><p>Erstellt sofort einen Twitch-Clip vom aktuellen Moment.</p><div class="ex">!clip</div></div>
+    <div class="cmd"><h3><span class="em">🎡</span>!fun <span class="t new">NEU</span></h3><p>Dreht das Glücksrad. Was dabei rauskommt, entscheidet allein das Rad.</p><div class="ex">!fun</div></div>
+    <div class="cmd"><h3><span class="em">🎲</span>!würfel</h3><p>Würfelt einen W6 oder einen beliebigen Würfel. Bei der Höchstzahl gibt's einen Extra-Kommentar.</p><div class="ex">!würfel · !würfel 20</div><div class="tags"><span class="t">⏱ 30 s pro Person</span></div></div>
+    <div class="cmd"><h3><span class="em">🔫</span>!roulette</h3><p>Russisch Roulette: 1 von 6 Kammern ist geladen. Wer getroffen wird, fliegt für 60 Sekunden raus.</p><div class="ex">!roulette</div><div class="tags"><span class="t">⏱ 30 s pro Person</span></div></div>
+    <div class="cmd"><h3><span class="em">🎱</span>!8ball</h3><p>Stell dem magischen 8-Ball eine Frage.</p><div class="ex">!8ball Gewinnen wir heute?</div></div>
+    <div class="cmd"><h3><span class="em">🤗</span>!hug</h3><p>Umarmt jemanden, ohne Ziel gleich den ganzen Chat.</p><div class="ex">!hug · !hug @name</div></div>
+    <div class="cmd"><h3><span class="em">💕</span>!love</h3><p>Misst die Liebe zwischen dir und jemandem (oder dem Stream), 1 bis 100 %.</p><div class="ex">!love · !love @name</div></div>
+    <div class="cmd"><h3><span class="em">👋</span>!slap</h3><p>Haut jemandem eine zufällige Waffe um die Ohren: Baguette, Gummiente, Käseblock und mehr.</p><div class="ex">!slap @name</div></div>
+  </div>
+</section>
+
+<section id="coins">
+  <div class="sec"><span class="no" style="background:var(--g)">P140</span><h2>TubeCoins</h2><p>Coins gibt's automatisch fürs Zuschauen.</p></div>
+  <div class="grid">
+    <div class="cmd"><h3><span class="em">🪙</span>!coins</h3><p>Dein aktueller TubeCoin-Kontostand.</p><div class="ex">!coins</div></div>
+    <div class="cmd"><h3><span class="em">📆</span>!daily</h3><p>Einmal am Tag 50 TubeCoins abholen.</p><div class="ex">!daily</div></div>
+    <div class="cmd"><h3><span class="em">🎁</span>!give</h3><p>Verschenkt TubeCoins an jemand anderen, mindestens 1 Coin.</p><div class="ex">!give @name 100</div></div>
+    <div class="cmd"><h3><span class="em">🏆</span>!top</h3><p>Die Top 5 der reichsten Zuschauer.</p><div class="ex">!top</div></div>
+    <div class="cmd"><h3><span class="em">📦</span>!case</h3><p>Öffnet eine virtuelle CS2-Kiste mit einem zufälligen Skin.</p><div class="ex">!case</div><div class="tags"><span class="t cost">💸 2 Coins</span><span class="t">⏱ 30 s pro Person</span></div>
+      <div class="rar"><span style="color:#b0b0b0">Consumer</span><span style="color:#6fbfff">Industrial</span><span style="color:#5577ff">Mil-Spec</span><span style="color:#c060ff">Restricted</span><span style="color:#ff60aa">Classified</span><span style="color:#ff5555">Covert</span><span style="color:#f1c40f">★ Knife</span></div></div>
+    <div class="cmd"><h3><span class="em">🎒</span>!inv</h3><p>Deine letzten 5 Skins im Inventar.</p><div class="ex">!inv</div></div>
+    <div class="cmd"><h3><span class="em">💎</span>!invvalue</h3><p>Wert deines Inventars, dein bester Skin und dein Gesamtvermögen aus Coins und Skins.</p><div class="ex">!invvalue</div></div>
+    <div class="cmd"><h3><span class="em">⬆️</span>!upgrade</h3><p>Versucht deinen neuesten Skin eine Stufe hochzuwerten. Klappt's nicht, ist der Skin weg.</p><div class="ex">!upgrade</div><div class="tags"><span class="t">⏱ 30 s pro Person</span></div></div>
+    <div class="cmd"><h3><span class="em">🏪</span>!sell</h3><p>Verkauft oder tauscht deinen ältesten Skin beim NPC-Händler. Der taucht nur ab und zu im Chat auf.</p><div class="ex">!sell</div></div>
+    <div class="cmd"><h3><span class="em">🎰</span>!slots</h3><p>Einarmiger Bandit: 3 gleiche Symbole gewinnen, 3x 🟡 ist der 20-fache Jackpot. Maximal 500 Coins.</p><div class="ex">!slots 50</div><div class="tags"><span class="t">⏱ 30 s pro Person</span></div></div>
+    <div class="cmd"><h3><span class="em">🎲</span>!roll</h3><p>Würfelwette mit 6 Ausgängen, von „alles weg“ bis +150 %. Maximal 500 Coins.</p><div class="ex">!roll 100</div><div class="tags"><span class="t">⏱ 30 s pro Person</span></div></div>
+    <div class="cmd"><h3><span class="em">⚔️</span>!duel</h3><p>Fordert jemanden zum 50/50-Münzwurf heraus, der Gewinner nimmt alles. Annehmen mit !accept, ablehnen mit !deny.</p><div class="ex">!duel @name 200 · !accept · !deny</div></div>
+    <div class="cmd"><h3><span class="em">💰</span>!jackpot <span class="t new">NEU</span></h3><p>Steig in den laufenden Jackpot ein, wenn ein Mod ihn gestartet hat.</p><div class="ex">!jackpot</div></div>
+  </div>
+</section>
+
+<section id="stream">
+  <div class="sec"><span class="no" style="background:var(--r);color:#fff">P150</span><h2>Mischt im Stream mit</h2><p>Kostet Coins, wirkt sofort.</p></div>
+  <div class="grid">
+    <div class="cmd"><h3><span class="em">🔫</span>!drop</h3><p>Lässt TubeYou in CS2 seine Waffe droppen. Nur in CS2-Streams.</p><div class="ex">!drop</div><div class="tags"><span class="t cost">💸 75 Coins</span><span class="t">⏱ 200 s für alle</span></div></div>
+    <div class="cmd"><h3><span class="em">🎨</span>!chaos</h3><p>Das Studiolicht wechselt 15 Sekunden lang in eine zufällige Farbe.</p><div class="ex">!chaos</div><div class="tags"><span class="t cost">💸 150 Coins</span><span class="t">⏱ 100 s für alle</span></div></div>
+    <div class="cmd"><h3><span class="em">💡</span>!lights</h3><p>Das Studiolicht 15 Sekunden in deiner Farbe: rot, grün, blau, orange, lila, pink, cyan, gelb oder weiß.</p><div class="ex">!lights lila · !lights rot</div><div class="tags"><span class="t cost">💸 100 Coins</span></div></div>
+  </div>
+</section>
+
+<section id="mod">
+  <div class="sec"><span class="no" style="background:#fff">P160</span><h2>Nur für Mods</h2></div>
+  <div class="grid">
+    <div class="cmd"><h3><span class="em">🔗</span>!setmatchroom <span class="t mod">MOD</span></h3><p>Setzt den Matchroom-Link für !matchroom.</p><div class="ex">!setmatchroom [FACEIT-Link]</div></div>
+    <div class="cmd"><h3><span class="em">💰</span>!startjackpot <span class="alias">!endjackpot</span> <span class="t mod">MOD</span></h3><p>Startet bzw. beendet eine Jackpot-Runde.</p><div class="ex">!startjackpot · !endjackpot</div></div>
+  </div>
+</section>
 
 </main>
 
-<footer>
-    <p>Made with ❤️ für <a href="https://twitch.tv/tube_y0u" target="_blank">TubeYou</a> · Mo, Mi & Sa ab 18 Uhr live auf Twitch</p>
-</footer>
-
+<footer><b>TUBEYOU-TV</b> · Mo, Mi &amp; Sa ab 18 Uhr live auf <a href="https://twitch.tv/tube_y0u" target="_blank" rel="noopener">twitch.tv/tube_y0u</a></footer>
+<div class="bars"><i style="background:#fff"></i><i style="background:#ff0"></i><i style="background:#0ff"></i><i style="background:#0f0"></i><i style="background:#f0f"></i><i style="background:#f00"></i><i style="background:#00f"></i></div>
 </body>
 </html>
